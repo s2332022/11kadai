@@ -20,9 +20,38 @@ body{
 .site-header .container{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem}
 .logo img{height:48px}
 .main-nav a{margin-left:1rem;color:var(--wine);text-decoration:none;font-weight:600}
+
+/* Navbar button adjustments */
+.navbar .btn{padding:0.3rem 0.6rem;border-radius:6px}
+.navbar .btn-sm{padding:.25rem .5rem}
+.navbar .btn + .btn{margin-left:.25rem}
+
+/* Navbar button hover: only darken (don't invert or add heavy fill) */
+.navbar .btn{transition: filter 120ms ease, background-color 120ms ease, color 120ms ease}
+.navbar .btn:hover,
+.navbar .btn:focus,
+.navbar .btn:active{
+  filter:brightness(0.88);
+  box-shadow:none;
+  transform:none;
+}
+/* keep outline buttons from switching to a strong filled style on hover */
+.navbar .btn.btn-outline-primary:hover{
+  background-color:transparent;
+  color:var(--wine);
+  filter:brightness(0.88);
+}
+.navbar .btn.btn-primary.active,
+.navbar .btn.btn-primary:active,
+.navbar .btn.btn-primary:focus{
+  filter:brightness(0.88);
+}
 .hero{position:relative;text-align:center;padding:2rem 0;background:linear-gradient(180deg,rgba(139,29,34,0.06),transparent)}
 .hero img{opacity:0.95}
-.hero-text{margin-top:0.5rem}
+.hero-text{margin-top:0.5rem;position:relative;z-index:2}
+
+/* 背景動画用 */
+.hero .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.9}
 .hero h1{font-family:'Playfair Display', serif;color:var(--wine);font-size:2.2rem;margin:0}
 .hero p{margin:0.4rem 0}
 .btn{display:inline-block;background:var(--wine);color:#fff;padding:0.6rem 1rem;border-radius:6px;text-decoration:none}
